@@ -32,4 +32,18 @@ PluginError: Failed to build the app: No package name found. We couldn't parse t
 
 ## Fix
 
-Adding `workingDir(expoWidgetsProjectRoot)` to `generateExpoWidgetsBundle` and `generateExpoWidgetsLayoutRegistry` in `node_modules/expo-widgets/android/build.gradle` makes both tasks pass.
+In `node_modules/expo-widgets/android/build.gradle`, run both tasks from the project root:
+
+```diff
+ def generateExpoWidgetsBundle = tasks.register("generateExpoWidgetsBundle", Exec) {
+   description = "expo-widgets: Generate the Android widget JS bundle resource."
++  workingDir(expoWidgetsProjectRoot)
+```
+
+```diff
+ def generateExpoWidgetsLayoutRegistry = tasks.register("generateExpoWidgetsLayoutRegistry", Exec) {
+   description = "expo-widgets: Generate the Android widget layout registry resource."
++  workingDir(expoWidgetsProjectRoot)
+```
+
+Both tasks then pass.
