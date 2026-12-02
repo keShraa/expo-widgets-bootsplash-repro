@@ -1,5 +1,7 @@
 # expo-widgets + react-native-bootsplash: "No package name found" on Android
 
+Reported in https://github.com/expo/expo/issues/54748.
+
 Minimal reproduction: the `expo-widgets` Android Gradle tasks run from `node_modules/expo-widgets/android`, so config plugins that read the Android project from the current directory fail.
 
 ## Versions
